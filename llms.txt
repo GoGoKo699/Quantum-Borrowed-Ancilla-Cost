@@ -1,12 +1,16 @@
 # Quantum Borrowed Ancilla Cost
 
-This repository gives exact borrowed-qubit width versus full-channel accuracy for CCZ under excitation-conserving one- and two-qubit gates. Its authoritative scientific account is organized by topic under science/.
+This repository gives borrowed-qubit width versus full-channel accuracy for controlled sign gates under excitation-conserving one- and two-qubit gates, with exact laws for CCZ and standard four-data widths. Its authoritative scientific account is organized by topic under science/.
 
 ## Principal statement
 
 There are three data qubits and m arbitrary borrowed qubits, N=m+3. The ideal operation is CCZ on the data and identity on all borrowed information. Error is half the diamond norm on the entire acted-on register, including arbitrary external references.
 
 For every integer m>=0, the deterministic optimum is sin(pi/[4(m+2)]). The optimum over all input-independent classical mixtures, with the branch record discarded, is its square. With the classical record retained and scored against the same independent coin distribution, the optimum is the deterministic value. One prepared charge-eigenstate helper permits exact CCZ by established synthesis.
+
+## Controlled sign extension
+
+For r data and N total qubits, the odd-r deterministic and discarded-coin errors scale as N^-1 and N^-2. The even-r errors scale as N^-2 and N^-4. For r divisible by four and N>=max(r,13), the exact errors are sin(pi/[2N(N-2)]) and its square. For r=4 this formula extends to every N>=4 except N=6. That width has exact deterministic error sin(pi/36), and randomized error between sin^2(pi/48) and the explicit four-circuit upper bound, about 0.006512. The exact six-qubit randomized optimum is open.
 
 ## Reading routes
 
@@ -15,6 +19,8 @@ For every integer m>=0, the deterministic optimum is sin(pi/[4(m+2)]). The optim
 - Universal deterministic converse: science/deterministic_bound.md.
 - Explicit sector phases and finite exact reachability: science/construction.md.
 - Universal randomized converse, exact diamond upper, recorded-coin boundary, and charge-invariant witness: science/randomized_optimum.md.
+- Parity theorem, determinant characters, full-channel probes, and attaining sector phases: science/controlled_signs.md.
+- Six-qubit determinant-lift certificate and four-circuit randomized bound: science/six_qubit_exception.md.
 - Finite examples and a direct six-gate no-borrowed-qubit circuit: science/examples.md.
 - Primary-source attribution and model comparisons: references/RELATED_WORK.md and references/references.bib.
 - Study entrypoint and the selected educational anchor: learning/README.md.
@@ -26,7 +32,7 @@ For every integer m>=0, the deterministic optimum is sin(pi/[4(m+2)]). The optim
 
 The one educational anchor is John Watrous, The Theory of Quantum Information (2018). Section and statement numbers in the bridge refer to the author's pre-publication manuscript at https://cs.uwaterloo.ca/~watrous/TQI/. Use the relevant sections alongside the project's own explanations.
 
-M01–M12 assemble the physical registers, charge sectors, quantum information, channel distance, classical randomization, imported reachability, and complete optimization model. M13–M21 develop the deterministic converse and attaining construction. M22–M27 connect the common probe and the exact two-branch calculation to the randomized law. M28–M30 integrate the scored-record boundary, charge-invariant witness, resource comparison, attribution, and limitations.
+M01–M12 assemble the physical registers, charge sectors, quantum information, channel distance, classical randomization, imported reachability, and complete optimization model. M13–M21 develop the deterministic converse and attaining construction. M22–M27 connect the common probe and the exact two-branch calculation to the randomized law. M28–M30 integrate the scored-record boundary, charge-invariant witness, target-parity comparison and finite-width exception.
 
 Watrous supplies the channel framework; the symmetry-specific results have their homes in science/ and the cited research papers. The completely bounded trace norm equals the diamond norm, while this project's error includes a factor of one half. Watrous uses unsquared fidelity; target-projector acceptance probabilities use its square.
 

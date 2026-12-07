@@ -57,7 +57,7 @@ a-\frac{\pi(N+3)}{2N(N-1)}k
 The unitary $`P=\exp(ip(Q))`$ is in $`G_N`$. Indeed, using $`n_j^2=n_j`$,
 
 ```math
-Q^2=Q+2\sum_{1\leq i<j\leq N}n_i n_j,
+Q^2=Q+2\sum_{1\leq i\lt j\leq N}n_i n_j,
 ```
 
 and all terms commute. Hence
@@ -67,7 +67,7 @@ P=
 e^{ia}
 \prod_{j=1}^{N}
 \exp\!\left(-\frac{i\pi}{2(N-1)}n_j\right)
-\prod_{1\leq i<j\leq N}
+\prod_{1\leq i\lt j\leq N}
 \exp\!\left(\frac{3i\pi}{N(N-1)}n_i n_j\right).
 ```
 

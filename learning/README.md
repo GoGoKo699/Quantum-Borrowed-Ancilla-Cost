@@ -1,6 +1,6 @@
 # Learning Quantum Borrowed Ancilla Cost
 
-The project asks how much unknown quantum workspace can replace a helper supplied in a known state. Every elementary gate must conserve excitation number, and the implementation must preserve the borrowed information together with its correlations. The precision cost depends on whether the implementation uses one circuit or a classical mixture whose choice record is discarded.
+The project asks how much unknown quantum workspace can replace a helper supplied in a known state. Every elementary gate must conserve excitation number, and the implementation must preserve the borrowed information together with its correlations. The precision cost depends on whether the implementation uses one circuit or a classical mixture whose choice record is discarded. The controlling data width also matters: odd and even controlled sign gates obey different precision exponents.
 
 The single educational anchor is **John Watrous, *The Theory of Quantum Information* (2018)**. The [author's book page](https://cs.uwaterloo.ca/~watrous/TQI/) provides the reading version used here. Section and statement numbers refer to the author's pre-publication manuscript in its standard layout.
 
@@ -17,7 +17,7 @@ Start with the [30-milestone map](MILESTONES.md) to see the question each part o
 | [M18–M21](MILESTONES.md#m18) | The native quadratic phase, determinant correction, attainment at every width, and a six-gate example. |
 | [M22–M24](MILESTONES.md#m22) | A common weighted input and one measurement against every randomized implementation. |
 | [M25–M27](MILESTONES.md#m25) | The inverse circuit pair, its exact channel error, and the borrowed-qubit costs. |
-| [M28–M30](MILESTONES.md#m28) | The classical record, charge promises, and the complete resource comparison. |
+| [M28–M30](MILESTONES.md#m28) | The classical record, charge promises, the parity law and its six-qubit exception. |
 
 The **12 background/preliminaries milestones** integrate the objects and assumptions into one operational problem. The **18 narrative/innovation milestones** then build the proof mechanisms into the exact result and its physical interpretation. Each phase progresses from its individual ingredients to a complete account.
 

@@ -43,39 +43,39 @@ The optimum is
 
 Let $`\Pi_k`$ project onto the charge-$`k`$ sector, of dimension $`d_k=\binom Nk`$. For a charge-preserving unitary $`V`$, write $`V_k`$ for its restriction to that sector. We use two facts established in the companion proofs.
 
-1. The [determinant character](deterministic_bound.md)
+The [determinant character](deterministic_bound.md) is
 
-   ```math
-   \chi_N(V)
-   =
-   \frac{\det V_1}{\det V_{N-1}}
-   \left(\frac{\det V_N}{\det V_0}\right)^{N-2}
-   ```
+```math
+\chi_N(V)
+=
+\frac{\det V_1}{\det V_{N-1}}
+\left(\frac{\det V_N}{\det V_0}\right)^{N-2}
+```
 
-   satisfies $`\chi_N(W)=1`$ for every $`W\in G_N`$, whereas $`\chi_N(T)=-1`$. Therefore
+It satisfies $`\chi_N(W)=1`$ for every $`W\in G_N`$, whereas $`\chi_N(T)=-1`$. Therefore
 
-   ```math
-   E=T^\dagger W
-   \quad\Longrightarrow\quad
-   \chi_N(E)=-1.
-   ```
+```math
+E=T^\dagger W
+\quad\Longrightarrow\quad
+\chi_N(E)=-1.
+```
 
-2. The [central-phase construction](construction.md), including its finite cases, gives an allowed unitary for every $`N\ge3`$ of the form
+The [central-phase construction](construction.md), including its finite cases, gives an allowed unitary for every $`N\ge3`$ of the form
 
-   ```math
-   W_\star=T e^{i\Theta},
-   \qquad
-   \Theta=\sum_{k=0}^{N}\theta_k\Pi_k,
-   \qquad
-   -a\le\theta_k\le a.
-   ```
+```math
+W_\star=T e^{i\Theta},
+\qquad
+\Theta=\sum_{k=0}^{N}\theta_k\Pi_k,
+\qquad
+-a\le\theta_k\le a.
+```
 
-   Both endpoints occur. In particular,
+Both endpoints occur. In particular,
 
-   ```math
-   (\theta_0,\theta_1,\theta_{N-1},\theta_N)
-   =(a,-a,a,-a).
-   ```
+```math
+(\theta_0,\theta_1,\theta_{N-1},\theta_N)
+=(a,-a,a,-a).
+```
 
 The randomization argument below uses these facts but does not require a bound on circuit length.
 
@@ -92,7 +92,7 @@ The randomization argument below uses these facts but does not require a bound o
 
 ```math
 \mathrm{Re}\mathrm{Tr}F\le r-1
-<r\cos\!\left(\frac{\pi}{r}\right).
+\lt r\cos\!\left(\frac{\pi}{r}\right).
 ```
 
 The strict inequality follows from
@@ -100,7 +100,7 @@ The strict inequality follows from
 ```math
 r\left[1-\cos\!\left(\frac{\pi}{r}\right)\right]
 \le\frac{\pi^2}{2r}
-\le\frac{\pi^2}{10}<1.
+\le\frac{\pi^2}{10}\lt1.
 ```
 
 Otherwise every eigenvalue has positive real part, so choose its unique angle $`\varphi_j\in(-\pi/2,\pi/2)`$. The determinant condition gives

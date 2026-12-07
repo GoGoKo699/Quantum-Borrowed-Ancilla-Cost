@@ -1,10 +1,10 @@
 # Quantum Borrowed Ancilla Cost
 
-**How much unknown, reusable quantum workspace can replace one initialized helper qubit under excitation-conserving elementary gates?**
+**How much unknown, reusable quantum workspace can replace one initialized helper qubit under excitation-conserving elementary gates, and how does that cost depend on the target?**
 
-The target is a CCZ gate on three data qubits. Every elementary gate acts on at most two qubits and conserves their total excitation number. There are $`m`$ borrowed qubits in arbitrary unknown states. The target acts as the identity on those qubits, including their correlations with the data and any untouched reference.
+Start with CCZ on three data qubits. The controlled sign extension allows any fixed number of data qubits to control the phase. Every elementary gate acts on at most two qubits and conserves their total excitation number. There are $`m`$ borrowed qubits in arbitrary unknown states. The target acts as the identity on those qubits, including their correlations with the data and any untouched reference.
 
-The error is half the diamond distance on the complete data-plus-borrowed register. For every integer $`m\geq0`$, the exact optima are
+The error is half the diamond distance on the complete data-plus-borrowed register. For CCZ and every integer $`m\geq0`$, the exact optima are
 
 ```math
 \boxed{\displaystyle
@@ -26,6 +26,17 @@ Both are attained by finite circuits. The randomized optimum allows every input-
 
 No finite borrowed register attains zero error. At positive error, the identity return of borrowed information is approximated jointly with the data operation. The result permits arbitrarily long circuits and does not assert efficient compilation.
 
+## How the law changes with the target
+
+Adding one control to CCZ changes the borrowed-width exponent. At fixed target size, the optimal full-channel errors decay as follows.
+
+| Number of data qubits | One circuit | Discarded circuit choice |
+|---|---:|---:|
+| Odd | Inverse width | Inverse width squared |
+| Even | Inverse width squared | Inverse width to the fourth power |
+
+For a four-data sign gate and $`N`$ total qubits, the exact errors are $`\sin[\pi/(2N(N-2))]`$ and its square, except when $`N=6`$. At that width the deterministic optimum is $`\sin(\pi/36)`$. A four-circuit mixture has error about 0.006512, strictly below the square of that optimum, and all mixtures have error at least about 0.004278. [Parity law](science/controlled_signs.md) · [Six-qubit proof](science/six_qubit_exception.md)
+
 ## Why the bound holds
 
 Excitation conservation decomposes the register into charge sectors. A specific combination of their determinants equals one for every allowed local circuit and minus one for CCZ tensored with the borrowed identity. Its phase constraint gives the coherent error lower bound.
@@ -45,10 +56,11 @@ Start with the [scientific overview](science/README.md) or go directly to the [m
 | What happens when the coin record is retained? | [Recorded-coin proposition](science/randomized_optimum.md#7-the-optimum-when-the-coin-record-is-scored) |
 | What are the actual qubit counts and simplest circuit? | [Finite examples](science/examples.md) |
 | How do initialization, unknown memory, and charge promises differ? | [Resource interpretation](science/interpretation.md) |
+| Why do target parity and the six-qubit width change the answer? | [Controlled signs](science/controlled_signs.md) and [six-qubit exception](science/six_qubit_exception.md) |
 | Which ingredients are inherited? | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
 | What do the computations verify? | [Verification](verification/README.md) |
 
-For one-percent error, the optimal borrowed counts are 77 deterministically and six for an averaged randomized channel. These are width costs in the stated exact native-gate model, not total hardware costs.
+At one-percent error, CCZ needs 77 borrowed qubits with one circuit or six with a discarded circuit choice. The four-data sign gate needs ten or two, respectively, in the same native-gate model.
 
 ## Learn the project
 
@@ -75,7 +87,7 @@ All qubits carry the same charge representation, every elementary gate conserves
 
 The full-channel input domain is essential. If the acted-on register is promised to occupy one fixed charge sector, the residual phase is global and the constructed channel is exact on that sector. The full-channel lower bound nevertheless has a [globally charge-invariant witness](science/randomized_optimum.md#8-a-charge-invariant-realization-of-the-lower-bound-probe), using an untouched reference with complementary charge.
 
-The exact formulas concern CCZ and borrowed-qubit width. Efficient gate synthesis, control time, and a classification of other target gates are outside the stated result.
+The exact CCZ and controlled sign formulas optimize borrowed-qubit width. They leave circuit length and control time unrestricted.
 
 ## Purpose and contact
 

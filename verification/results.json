@@ -136,5 +136,24 @@
       "deterministic_qubits": 7852,
       "randomized_qubits": 77
     }
-  ]
+  ],
+  "controlled_signs": {
+    "N_range": [
+      4,
+      40
+    ],
+    "character_cases": 740,
+    "exact_attaining_phase_cases": 562,
+    "target_basis_enumeration_N": [
+      4,
+      9
+    ]
+  },
+  "six_qubit_exception": {
+    "deterministic_error": 0.08715574274765817,
+    "discarded_coin_lower": 0.004277569313094794,
+    "discarded_coin_four_circuit_upper": 0.006511721643838453,
+    "second_pair_probability": 0.14275726966905045,
+    "sampled_input_distributions": 201
+  }
 }

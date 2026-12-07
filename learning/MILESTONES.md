@@ -203,11 +203,11 @@ The project links below identify the canonical statements and proofs. Research-p
 
 - **Phase:** Narrative/innovation.
 - **Central question:** Why does adding any finite number of unknown qubits leave exact CCZ outside the allowed group?
-- **Understanding target:** Relate the number of sign-flipped target basis states in each charge sector to $`\det T_k`$, and explain why $`\chi_N(T)=-1`$ for every $`m`$. Distinguish this exact exclusion from the quantitative finite-error conclusion still to be proved.
+- **Understanding target:** Relate the number of sign-flipped target basis states in each charge sector to $`\det T_k`$, and explain why $`\chi_N(T)=-1`$ for every $`m`$. Distinguish this exact exclusion from the quantitative finite-error conclusion still to be proved. Explain why the original outer-sector character disappears for an even number of data qubits and how the next shell supplies a new character.
 - **Dependencies and story role:** [M03](#m03), [M14](#m14). Applies the circuit invariant to the fixed target and establishes the qualitative problem.
 - **Conceptual connection:** Shows why additional unknown Hilbert-space dimension differs from the specified input subspace of an initialized helper.
 - **Anchor sections:** Watrous Sections 1.1.2–1.1.3, for determinants and spectral descriptions.
-- **Project source pointers:** [Determinant obstruction: The target has character minus one](../science/deterministic_bound.md#the-target-has-character-minus-one); [Interpretation: Why a prepared qubit helps](../science/interpretation.md#why-a-prepared-qubit-helps).
+- **Project source pointers:** [Determinant obstruction: The target has character minus one](../science/deterministic_bound.md#the-target-has-character-minus-one); [Interpretation: Why a prepared qubit helps](../science/interpretation.md#why-a-prepared-qubit-helps); [Target parity](../science/controlled_signs.md#outer-sectors-for-odd-targets).
 
 <a id="m16"></a>
 
@@ -263,11 +263,11 @@ The project links below identify the canonical statements and proofs. Research-p
 
 - **Phase:** Narrative/innovation.
 - **Central question:** What makes the construction saturate the converse for every integer $`m\geq0`$?
-- **Understanding target:** Explain the exact edge phases, the large-sector dimension bound for $`N\geq8`$, and the five rational small-register cases. Use the presence of both phase endpoints to conclude exact equality of the constructed error and the converse.
+- **Understanding target:** Explain the exact edge phases, the large-sector dimension bound for $`N\geq8`$, and the five rational small-register cases. Use the presence of both phase endpoints to conclude exact equality of the constructed error and the converse. Compare the exact standard four-data construction with the six-qubit phase-lift obstruction.
 - **Dependencies and story role:** [M16](#m16)–[M17](#m17), [M19](#m19). Closes the coherent optimization globally, including the finite widths excluded by the bulk estimate alone.
 - **Conceptual connection:** Joins an analytical uniform bound with a finite exact boundary check, while keeping reachability separate from gate efficiency.
 - **Anchor sections:** Watrous Sections 1.1.3, 3.3.3.
-- **Project source pointers:** [Construction: 4. Bounding every correction phase](../science/construction.md#4-bounding-every-correction-phase); [Construction: The five smaller registers](../science/construction.md#the-five-smaller-registers); [Construction: 5. Exact channel error](../science/construction.md#5-exact-channel-error).
+- **Project source pointers:** [Construction: 4. Bounding every correction phase](../science/construction.md#4-bounding-every-correction-phase); [Construction: The five smaller registers](../science/construction.md#the-five-smaller-registers); [Construction: 5. Exact channel error](../science/construction.md#5-exact-channel-error); [Even-target construction](../science/controlled_signs.md#even-targets).
 
 <a id="m21"></a>
 
@@ -311,11 +311,11 @@ The project links below identify the canonical statements and proofs. Research-p
 
 - **Phase:** Narrative/innovation.
 - **Central question:** Why can arbitrary randomization, including far-away circuits, not beat the squared lower bound?
-- **Understanding target:** Purify the same $`\tau`$ and use the same ideal-output projector for every circuit. Explain how linearity bounds its acceptance probability after averaging, and how this one test implies half-diamond error at least $`\sin^2a`$ for every allowed probability distribution.
+- **Understanding target:** Purify the same $`\tau`$ and use the same ideal-output projector for every circuit. Explain how linearity bounds its acceptance probability after averaging, and how this one test implies half-diamond error at least $`\sin^2a`$ for every allowed probability distribution. Use the same fixed probe argument with the second-shell weights and explain why linearity also covers distributions of far-away circuits.
 - **Dependencies and story role:** [M08](#m08)–[M10](#m10), [M23](#m23). Completes the global randomized converse without interchanging circuit-dependent optimizations with an average.
 - **Conceptual connection:** Links a fixed overlap constraint to a common operational witness and then to the channel norm.
 - **Anchor sections:** Watrous Sections 2.3.1–2.3.2, 3.1.1, 3.2.1, 3.3.3.
-- **Project source pointers:** [Randomized optimum: 4. Lower bound for arbitrary mixtures](../science/randomized_optimum.md#4-lower-bound-for-arbitrary-mixtures).
+- **Project source pointers:** [Randomized optimum: 4. Lower bound for arbitrary mixtures](../science/randomized_optimum.md#4-lower-bound-for-arbitrary-mixtures); [General weighted probe](../science/controlled_signs.md#sector-determinants-and-a-fixed-probe).
 
 <a id="m25"></a>
 
@@ -347,11 +347,11 @@ The project links below identify the canonical statements and proofs. Research-p
 
 - **Phase:** Narrative/innovation.
 - **Central question:** What complete resource law follows when the randomized lower and upper bounds meet?
-- **Understanding target:** Combine the two bounds to obtain the exact squared relation between randomized and deterministic errors for all $`m\geq0`$. Explain the inverse-error and inverse-square-root-error width laws, the integer threshold formulas, and the distinction between numerical examples and the universal theorem.
+- **Understanding target:** Combine the two bounds to obtain the exact squared relation between randomized and deterministic errors for all $`m\geq0`$. Explain the inverse-error and inverse-square-root-error width laws, the integer threshold formulas, and the distinction between numerical examples and the universal theorem. Distinguish width from error exponents for odd and even targets. Identify why the exact deterministic six-qubit value alone does not settle the discarded-coin value.
 - **Dependencies and story role:** [M12](#m12), [M20](#m20), [M24](#m24)–[M26](#m26). Integrates the two proof branches into the operational width-versus-accuracy result.
 - **Conceptual connection:** Converts a channel optimization into an exact statement about how much unknown quantum workspace is required.
 - **Anchor sections:** Watrous Sections 3.3.3, 4.1.1, for the channel metric and mixture framework; the width optimization is the project result.
-- **Project source pointers:** [Randomized optimum: 6. Achievability and the exact resource law](../science/randomized_optimum.md#6-achievability-and-the-exact-resource-law); [Model: Required number of borrowed qubits](../science/model.md#required-number-of-borrowed-qubits); [Examples: Borrowed qubits at fixed precision](../science/examples.md#borrowed-qubits-at-fixed-precision).
+- **Project source pointers:** [Randomized optimum: 6. Achievability and the exact resource law](../science/randomized_optimum.md#6-achievability-and-the-exact-resource-law); [Model: Required number of borrowed qubits](../science/model.md#required-number-of-borrowed-qubits); [Examples: Borrowed qubits at fixed precision](../science/examples.md#borrowed-qubits-at-fixed-precision); [Controlled sign width laws](../science/controlled_signs.md#model-and-result); [Six-qubit bounds](../science/six_qubit_exception.md).
 
 <a id="m28"></a>
 
@@ -383,9 +383,9 @@ The project links below identify the canonical statements and proofs. Research-p
 
 - **Phase:** Narrative/innovation.
 - **Central question:** What does the whole result establish about initialization, borrowed quantum memory, and classical randomness?
-- **Understanding target:** Give one coherent account of the prepared-helper endpoint, both exact borrowed-width optima, the retained-record boundary, and the invariant reference witness. Identify the inherited research ingredients and the matching resource optimization established here. Preserve the finite-circuit, arbitrary-angle, same-charge, complete-return assumptions and distinguish analytical proof from finite verification and from gate-efficiency claims.
+- **Understanding target:** Give one coherent account of the prepared-helper endpoint, both exact borrowed-width optima, the retained-record boundary, and the invariant reference witness. Identify the inherited research ingredients and the matching resource optimization established here. Preserve the finite-circuit, arbitrary-angle, same-charge, complete-return assumptions and distinguish analytical proof from finite verification and from gate-efficiency claims. Explain the odd/even precision split and why a second inverse pair can improve on the squared deterministic optimum at one four-data width.
 - **Dependencies and story role:** [M11](#m11)–[M12](#m12), [M17](#m17), [M20](#m20)–[M21](#m21), [M24](#m24), [M26](#m26)–[M29](#m29). Ends the phase by integrating the mechanism, theorem, physical meaning, attribution, and limitations.
 - **Conceptual connection:** Connects the single-anchor channel framework to the full project contribution while explaining what changes when its operational assumptions change.
 - **Anchor sections:** Watrous Sections 3.3.3, 4.1.1, 4.1.3 as the integrated channel-and-mixture framework. The exact symmetry-constrained resource theorem remains a project result.
-- **Project source pointers:** [Model: The exact theorem](../science/model.md#the-exact-theorem); [Model: Scope of the conclusion](../science/model.md#scope-of-the-conclusion); [Interpretation: Reachability, precision, and circuit cost](../science/interpretation.md#reachability-precision-and-circuit-cost); [Related work: What the result adds](../references/RELATED_WORK.md#what-the-result-adds); [Verification](../verification/README.md).
+- **Project source pointers:** [Model: The exact theorem](../science/model.md#the-exact-theorem); [Model: Scope of the conclusion](../science/model.md#scope-of-the-conclusion); [Interpretation: Reachability, precision, and circuit cost](../science/interpretation.md#reachability-precision-and-circuit-cost); [Related work: What the result adds](../references/RELATED_WORK.md#what-the-result-adds); [Verification](../verification/README.md); [Parity bridge](WATROUS_BRIDGE.md#parity); [Parity theorem](../science/controlled_signs.md); [Six-qubit proof](../science/six_qubit_exception.md).
 
