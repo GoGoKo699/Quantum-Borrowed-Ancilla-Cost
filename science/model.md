@@ -154,4 +154,6 @@ The theorem fixes the data gate and optimizes borrowed qubit count as accuracy c
 
 If the acted-on register is promised to occupy one fixed total-charge sector, the residual phase $`e^{i\theta_k}`$ is global and the constructed channel is exact on that sector. The full-channel obstruction nevertheless has a [globally charge-invariant reference-assisted witness](randomized_optimum.md): it does not require an asymmetric external phase-reference state. The [interpretation](interpretation.md) explains these two statements together.
 
+The [controlled sign extension](controlled_signs.md) keeps the same complete return and native-gate conditions while varying the number of data qubits. It derives a parity law and an exact four-data formula with a [six-qubit exception](six_qubit_exception.md).
+
 Continue to the [determinant obstruction](deterministic_bound.md), the [attaining circuit](construction.md), and the [randomized optimum](randomized_optimum.md). [Examples](examples.md) show the finite costs and a direct zero-borrowed-qubit circuit.

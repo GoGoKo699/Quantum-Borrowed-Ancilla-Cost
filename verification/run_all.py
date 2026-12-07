@@ -1,4 +1,4 @@
-"""Finite algebra and matrix checks for the borrowed-CCZ precision law.
+"""Finite algebra and matrix checks for borrowed controlled sign gates.
 
 The universal bounds are analytical; this program checks their finite identities
 and explicit construction. Run from any directory. Python 3.11+ and NumPy.
@@ -88,6 +88,116 @@ def exact_checks() -> dict:
         'small_N_phase_rows_in_pi_units': {str(n): row for n, row in small.items()},
         'target_basis_enumeration_N': [3, 10],
         'zero_borrowed_diagonal_circuit_basis_states': 8,
+    }
+
+
+def parity_character(n: int, r: int) -> dict[int, int]:
+    if r % 2:
+        return {0: -(n - 2), 1: 1, n - 1: -1, n: n - 2}
+    return {0: comb(n - 2, 2), 1: -(n - 3), 2: 1, n - 1: -1, n: n - 3}
+
+
+def determinant_phases(n: int, r: int, local: tuple[F, F, F]) -> list[F]:
+    return [
+        wrap(sum(choose(n - 2, k - j) * phase for j, phase in enumerate(local))
+             - choose(n - r, k - r)) / comb(n, k)
+        for k in range(n + 1)
+    ]
+
+
+def controlled_sign_checks() -> dict:
+    cases = 0
+    exact_cases = 0
+    for n in range(4, 41):
+        ccz_phases = phases(n)
+        for r in range(3, n + 1):
+            c = parity_character(n, r)
+            for j in range(3):
+                assert sum(w * choose(n - 2, k - j) for k, w in c.items()) == 0
+            assert sum(w * comb(n, k) for k, w in c.items()) == 0
+            assert sum(w * choose(n - r, k - r) for k, w in c.items()) % 2 == 1
+            size = sum(abs(w) * comb(n, k) for k, w in c.items())
+            assert size == (4 * (n - 1) if r % 2 else 2 * n * (n - 2))
+            a = F(1, size)
+            cases += 1
+            if r % 2:
+                values = [
+                    wrap(comb(n, k) * ccz_phases[k]
+                         + choose(n - 3, k - 3) - choose(n - r, k - r)) / comb(n, k)
+                    for k in range(n + 1)
+                ]
+                assert max(values) == -min(values) == a
+                exact_cases += 1
+                continue
+            simple = determinant_phases(n, r, (F(0), F(0), F(1)))
+            assert max(map(abs, simple)) <= F(1, comb(n, 2))
+            if r % 4 or n == 6 or (r != 4 and n < 13):
+                continue
+            values = determinant_phases(n, r, (a, -2 * (n - 1) * a, 1 + a))
+            assert max(values) == -min(values) == a
+            assert [values[k] for k in (0, 1, 2, n - 2, n - 1, n)] == [a, -a, a, a, -a, a]
+            exact_cases += 1
+
+    for n in range(4, 10):
+        for r in range(3, n + 1):
+            counts = [0] * (n + 1)
+            for bits in product((0, 1), repeat=n):
+                counts[sum(bits)] += all(bits[:r])
+            assert counts == [choose(n - r, k - r) for k in range(n + 1)]
+
+    return {
+        'N_range': [4, 40],
+        'character_cases': cases,
+        'exact_attaining_phase_cases': exact_cases,
+        'target_basis_enumeration_N': [4, 9],
+    }
+
+
+def six_qubit_exception_checks(rng: np.random.Generator) -> dict:
+    a = F(1, 36)
+    phases_a = determinant_phases(6, 4, (a, -10 * a, 1 + a))
+    phases_b = determinant_phases(6, 4, (F(0), F(0), F(1)))
+    assert phases_a == [a, -a, a / 5, a, a / 5, -a, a]
+    assert phases_b == [0, 0, -F(1, 15), 0, -F(1, 15), 0, 0]
+    simple_exact = F(1, 48)
+    failed = determinant_phases(6, 4, (simple_exact, -10 * simple_exact, 1 + simple_exact))
+    assert abs(failed[3]) / simple_exact == F(11, 5)
+
+    # Independently obtain the three congruences used to certify the lower bound.
+    rows = [(5, (2, -4, 6, 4)), (3, (4, -20, 36, 4)), (2, (1, -10, 24, 1))]
+    for k, expected in rows:
+        a0, a1, a2 = (choose(4, k - j) for j in range(3))
+        assert (a2 - choose(2, k - 4), a0 - 4 * a1, 6 * a1, a2) == expected
+    assert (4 + 6 + 4 + 6) * a < 2
+    assert (20 + 30 + 6 + 16) * a == 2
+    assert (15 + 10 + 6 + 1) * a < 1
+
+    radians_a, radians_b = (pi * np.array(row, dtype=float) for row in (phases_a, phases_b))
+    c, d = np.cos(pi / 36), np.cos(pi / 180) - np.cos(pi / 36)
+    h = 1 - np.cos(pi / 15)
+    weight = float(c * d / (c * d + h))
+    upper = (1 - weight) * sin(pi / 36) ** 2
+    lower = sin(pi / 48) ** 2
+    assert 0 < lower < upper < sin(pi / 36) ** 2
+    kernel = 1 - (1 - weight) * np.cos(radians_a[:, None] - radians_a[None, :])
+    kernel -= weight * np.cos(radians_b[:, None] - radians_b[None, :])
+    endpoint = np.array([0.5, 0.5, 0, 0, 0, 0, 0])
+    probabilities = list(rng.dirichlet(np.ones(7), size=200)) + [endpoint]
+    for p in probabilities:
+        eigenvalues = np.linalg.eigvalsh(np.sqrt(p[:, None] * p[None, :]) * kernel)
+        assert abs(float(eigenvalues.sum())) < 1e-12
+        assert np.count_nonzero(eigenvalues > 1e-12) <= 1
+        assert np.abs(eigenvalues).sum() / 2 <= upper + 1e-12
+    endpoint_error = np.abs(np.linalg.eigvalsh(
+        np.sqrt(endpoint[:, None] * endpoint[None, :]) * kernel
+    )).sum() / 2
+    assert abs(endpoint_error - upper) < 1e-12
+    return {
+        'deterministic_error': sin(pi / 36),
+        'discarded_coin_lower': lower,
+        'discarded_coin_four_circuit_upper': upper,
+        'second_pair_probability': weight,
+        'sampled_input_distributions': len(probabilities),
     }
 
 
@@ -210,6 +320,8 @@ def main() -> None:
         'circuits': circuit_checks(rng),
         'randomized_channel': randomized_channel_checks(rng),
         'resource_counts': resource_counts(),
+        'controlled_signs': controlled_sign_checks(),
+        'six_qubit_exception': six_qubit_exception_checks(rng),
     }
     if args.write_results:
         args.write_results.write_text(json.dumps(result, indent=2) + '\n')

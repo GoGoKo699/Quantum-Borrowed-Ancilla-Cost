@@ -15,6 +15,7 @@ The single educational anchor is John Watrous, *The Theory of Quantum Informatio
 | [One input against every mixture](#common-probe) | [M22](MILESTONES.md#m22)–[M24](MILESTONES.md#m24) |
 | [The exact averaged error](#averaging) | [M25](MILESTONES.md#m25)–[M27](MILESTONES.md#m27) |
 | [Keeping the classical record](#record) | [M28](MILESTONES.md#m28) |
+| [From CCZ to controlled sign parity](#parity) | [M30](MILESTONES.md#m30) |
 | [Charge promises and the meaning of the law](#scope) | [M29](MILESTONES.md#m29)–[M30](MILESTONES.md#m30) |
 
 ## Targeted source pointers and notation
@@ -145,7 +146,7 @@ The matching construction uses a scalar phase $`\theta_k`$ within each charge se
 First choose an allowed quadratic phase $`P=e^{ip(Q)}`$. It factors into one- and two-qubit diagonal gates because
 
 ```math
-Q^2=Q+2\sum_{i<j}n_i n_j.
+Q^2=Q+2\sum_{i\lt j}n_i n_j.
 ```
 
 Then choose $`\Theta=\sum_k\theta_k\Pi_k`$ so that $`W=T e^{i\Theta}`$ has the same determinant as $`P`$ in every sector. The remaining factor $`P^\dagger W`$ has determinant one in every block. [Marvian's sectorwise result](../references/RELATED_WORK.md#marvian2024) and [Bai–Marvian's finite synthesis](../references/RELATED_WORK.md#bai2024) put that factor in $`G_N`$. Writing $`T`$ in the desired matrix has not supplied CCZ as an elementary gate.
@@ -324,3 +325,12 @@ The reference string is the bitwise complement, so every term has joint charge $
 The resource comparison therefore concerns preserving arbitrary unknown information under specified local controls. A prepared charge eigenstate provides an input subspace on which exact correctness is required; borrowed memory requires correctness throughout its Hilbert space and on its correlations. Neither resource is characterized here by a preparation-energy cost.
 
 The exact laws quantify borrowed width. They allow arbitrary real gate angles and arbitrarily long finite circuits. The imported reachability theorem establishes existence of the necessary sector operations, without an efficient compiler for this family. The [interpretation](../science/interpretation.md) and [related-work comparison](../references/RELATED_WORK.md) keep these assumptions, the prepared-helper endpoint, and the inherited synthesis ingredients explicit.
+
+
+<a id="parity"></a>
+
+## 9. From CCZ to controlled sign parity
+
+The same purification and channel norm from Watrous Sections 2.1.3, 3.3.3 and 4.1.1 apply when the number of data qubits changes. What changes is the charge-sector determinant of the target. For CCZ, all four outer sectors already detect a mismatch. With four data qubits their character agrees with that of every native gate. The next charge shell has dimension of order $`N^2`$, and the new weighted determinant relation yields a different angular resolution.
+
+Reuse the [weighted probe](../science/controlled_signs.md#sector-determinants-and-a-fixed-probe) to keep track of a bound that holds for every circuit in an ensemble. The [six-qubit calculation](../science/six_qubit_exception.md) then separates two notions of optimality. First find the smallest spectral arc for one circuit. Then minimize the error after averaging, where a second inverse pair spreads weight across different sector coherences. The calculation combines the same channel-discrimination and mixture framework with a finite set of modular determinant constraints. [M30](MILESTONES.md#m30) brings these pieces together.
