@@ -92,7 +92,7 @@ The randomization argument below uses these facts but does not require a bound o
 
 ```math
 \mathrm{Re}\mathrm{Tr}F\le r-1
-<r\cos\!\left(\frac{\pi}{r}\right).
+\lt r\cos\!\left(\frac{\pi}{r}\right).
 ```
 
 The strict inequality follows from
@@ -100,7 +100,7 @@ The strict inequality follows from
 ```math
 r\left[1-\cos\!\left(\frac{\pi}{r}\right)\right]
 \le\frac{\pi^2}{2r}
-\le\frac{\pi^2}{10}<1.
+\le\frac{\pi^2}{10}\lt1.
 ```
 
 Otherwise every eigenvalue has positive real part, so choose its unique angle $`\varphi_j\in(-\pi/2,\pi/2)`$. The determinant condition gives
